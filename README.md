@@ -30,30 +30,37 @@ Apex Legends で実際に反映される有効な項目だけに絞った設定�
    - `setting.map_detail_level "1"`: 既に最小値 `1`。
 4. **`fps_max` は `260` 以下推奨**
    - `270` 前後でもバニーホップが失敗することがあるため、標準で **`"260"`** に設定している（エンジン上限は `300`）。実践でもフレームレートが安定する `240`〜`260` の範囲で調整する。
-5. **パッド対策は起動オプション `-gamepad_ignore_local`（`-nojoy` は併用しない）**
-   - 詳細は [`pad-fix/README.md`](pad-fix/README.md)。`-nojoy` を併用すると `-gamepad_ignore_local` の効果が無効化される。
+5. **キーマウ向けパッド対策は起動オプション `-gamepad_ignore_local`（パッド勢は入れない）**
+   - キーマウ使用時のみ `-gamepad_ignore_local` を推奨（`-nojoy` を併用すると無効化されるため併用禁止）。詳細は [`pad-fix/README.md`](pad-fix/README.md)。
+   - **パッド（コントローラー）使用者は `-gamepad_ignore_local` も `pad-fix/` も使用しないこと**（コントローラーが認識されなくなる／パッド感度が最小化されるため）。`autoexec.cfg` と `videoconfig.txt` 自体はそのまま使える。
 
 ## 使い方
 
 ### autoexec.cfg
-1. 3つから選ぶ（迷ったら `ranked`、背景/粒子をさらに簡略化するなら `full`）
+1. 3つから選ぶ（迷ったら `ranked`、背景簡略化・視点安定・裏負荷削減まで入れるなら `full`）
 2. 既存の `C:\Program Files\EA Games\Apex\cfg\autoexec.cfg` があれば退避（ルート直下に古い `autoexec.cfg` がある場合も退避）
 3. **`C:\Program Files\EA Games\Apex\cfg\autoexec.cfg`** としてコピー（**管理者権限**）
-4. EAアプリの起動オプションに以下を設定:
-   - 通常解像度: `+exec autoexec.cfg -novid -gamepad_ignore_local`
-   - ストレッチ解像度（例 `1728x1080`）: `+exec autoexec.cfg -novid -gamepad_ignore_local +mat_letterbox_aspect_min 1.0`
-   - `+fps_max` は書かない（cfg 側の値が負ける）
-   - `-nojoy` は入れない（`-gamepad_ignore_local` が効かなくなる）
-   - `+m_rawinput 1` / `+mat_letterbox_aspect_goal 0` / `+mat_letterbox_aspect_max 0` は無効なので削除
+4. EAアプリ（または Steam）の起動オプションを設定:
+   - **キーマウ（通常解像度）**: `+exec autoexec.cfg -novid -gamepad_ignore_local`
+   - **キーマウ（ストレッチ例 `1728x1080`）**: `+exec autoexec.cfg -novid -gamepad_ignore_local +mat_letterbox_aspect_min 1.0`
+   - **パッド（通常解像度）**: `+exec autoexec.cfg -novid`
+   - **パッド（ストレッチ例 `1728x1080`）**: `+exec autoexec.cfg -novid +mat_letterbox_aspect_min 1.0`
+   - **任意: FOV をゲーム内上限（110）以上にする場合** — 上記の末尾に `+cl_fovScale <値>` を追加（目安: `1.55`＝110 / `1.63250`＝約114・`1728x1080` ストレッチ向け / `1.7`＝120）。個人の好みが大きいため `autoexec.cfg` には書かず、起動オプションまたは `profile.cfg` 側で指定する。
+   - 注意点:
+     - **パッド使用者は `-gamepad_ignore_local` / `-nojoy` を入れないこと**（コントローラーが反応しなくなる）
+     - `+fps_max` は書かない（cfg 側の値が負ける）
+     - キーマウで `-nojoy` を併用しない（`-gamepad_ignore_local` が効かなくなる）
+     - `+m_rawinput 1` / `+mat_letterbox_aspect_goal 0` / `+mat_letterbox_aspect_max 0` は無効なので削除
 
 ### videoconfig.txt
 1. ゲーム終了 → `%USERPROFILE%\Saved Games\Respawn\Apex\local\videoconfig.txt` を退避
 2. コピーして **読み取り専用**にする（`attrib +R videoconfig.txt`）
 3. 編集は `attrib -R` → 編集 → `attrib +R`（ファイル内の「いじり方」参照）
 
-### パッド分離（推奨 vs 従来フォールバック）
-- **推奨**: 起動オプション **`-gamepad_ignore_local`**（`profile.cfg` / `settings.cfg` の読み取り専用ロック不要）
-- **フォールバック**: 起動オプションを使わない場合のみ `pad-fix/pad_fix.py --apply`（詳細は `pad-fix/README.md`）
+### パッド分離（キーマウ専用・パッド勢は不要）
+- **キーマウ推奨**: 起動オプション **`-gamepad_ignore_local`**（`profile.cfg` / `settings.cfg` の読み取り専用ロック不要）
+- **キーマウ用フォールバック**: 起動オプションを使わない場合のみ `pad-fix/pad_fix.py --apply`（詳細は `pad-fix/README.md`）
+- **パッド使用者**: 上記はどちらも使わないこと（`pad_fix.py` はパッド側の感度・エイムアシストを最小化するキーマウ専用スクリプトのため）
 
 ## 戻し方
 
